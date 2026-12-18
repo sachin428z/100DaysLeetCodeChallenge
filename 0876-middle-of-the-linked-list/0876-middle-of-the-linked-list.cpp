@@ -11,14 +11,12 @@
 class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
-        if (head == nullptr || head->next == nullptr) return head;
-        ListNode* slow = head;
-        ListNode* fast = head;
-        
-        while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
-            fast = fast->next->next;
+        ListNode* slowPointer=head;
+        ListNode* fastPointer=head;
+        while(fastPointer!=nullptr && fastPointer->next!=nullptr) {
+            slowPointer=slowPointer->next;
+            fastPointer=fastPointer->next->next;
         }
-        return slow;
+        return slowPointer;
     }
 };
