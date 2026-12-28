@@ -11,24 +11,24 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode* dummy = new ListNode(0);
-        ListNode* cur = dummy;
+        ListNode* dummy=new ListNode(0);
+        ListNode* temp=dummy;
 
         while (list1 && list2) {
-            if (list1->val > list2->val) {
-                cur->next = list2;
-                list2 = list2->next;
+            if (list1->val>list2->val) {
+                temp->next=list2;
+                list2=list2->next;
             } else {
-                cur->next = list1;
-                list1 = list1->next;
+                temp->next=list1;
+                list1=list1->next;
             }
-            cur = cur->next;
+            temp=temp->next;
         }
+        temp->next=list1?list1:list2;
 
-        cur->next = list1 ? list1 : list2;
-
-        ListNode* head = dummy->next;
+        ListNode* head=dummy->next;
         delete dummy;
+
         return head;        
     }
 };
