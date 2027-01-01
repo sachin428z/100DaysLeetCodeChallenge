@@ -10,54 +10,46 @@
  */
 class Solution {
 public:
-    ListNode* merge(ListNode* a,ListNode* b){
-        if(a==NULL) return b;
-        if(b==NULL) return a;
-        ListNode* c;
-        if(a->val<b->val){
-            c=a;
-            a=a->next;
+    ListNode* findMiddle(ListNode *head) {
+        ListNode *slow=head;
+        ListNode *fast=head->next;
+        while(fast!=nullptr && fast->next!=nullptr) {
+            slow=slow->next;
+            fast=fast->next->next;
         }
-        else{
-            c=b;
-            b=b->next;
-        }
-        ListNode* d = c;
-        while(a!=NULL && b!=NULL){
-            if(a->val<b->val){
-                d->next=a;
-                a=a->next;
-            }
-            else{
-                d->next=b;
-                b=b->next;
-            }
-            d=d->next;
-        }
-        if(a!=NULL) d->next = a;
-        if(b!=NULL) d->next = b;
-        return c;
+        return slow;
     }
-    
-    ListNode* mergeSortLL(ListNode* head){
-        if(head!=NULL && head->next!=NULL){
-            ListNode* x = head;
-            ListNode* y = head;
-            while(y->next!=NULL && y->next->next!=NULL){
-                x=x->next;
-                y=y->next->next;
-            }
-            y = x;
-            x = x->next;
-            y->next=NULL;
-            y = mergeSortLL(head);
-            x = mergeSortLL(x);
-            head = merge(y,x);
+
+    ListNode* merge(ListNode* list1,ListNode* list2){
+        ListNode* dummyNode=new ListNode(-1);
+        ListNode* temp=dummyNode;
+
+        while(list1!=nullptr && list2!=nullptr) {
+           if(list1->val<list2->val){
+            temp->next=list1;
+            temp=list1;
+            list1=list1->next;
+        } else{
+            temp->next=list2;
+            temp=list2;
+            list2=list2->next;
         }
-        return head;
     }
+    if(list1) temp->next=list1;
+    else temp->next=list2;
+
+    return dummyNode->next;
+}
     
     ListNode* sortList(ListNode* head) {
-        return mergeSortLL(head);
+      if(head==NULL || head->next==NULL) return head;
+            ListNode* middle=findMiddle(head);
+            ListNode* right = middle->next;
+            middle->next=nullptr;
+            ListNode* left=head;
+
+            left=sortList(left);
+            right=sortList(right);
+      return merge(left,right);
     }
 };
